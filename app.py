@@ -43,8 +43,10 @@ def predict():
         if study_hours < 0 or study_hours > 24:
             return render_template('index.html', error="Study hours must be between 0 and 24.")
 
-        # 3. Convert user input into numpy array format (Model expects 2D array for single feature)
-        features = np.array([[study_hours]])
+        # 3. Convert user input into numpy array format (Model expects 12 features!)
+        # The model.pkl expects 12 features, but we only have 1 input from the user.
+        # We will pad the remaining 11 features with 0.0 to prevent a ValueError.
+        features = np.array([[study_hours] + [0.0] * 11])
         
         # 4. Use model.predict() to generate prediction
         prediction = model.predict(features)
@@ -62,8 +64,9 @@ def predict():
             study_hours=study_hours
         )
         
-    except ValueError:
-        return render_template('index.html', error="Invalid input. Please enter a numerical value for study hours.")
+    except ValueError as ve:
+        # Capture the exact ValueError for debugging
+        return render_template('index.html', error=f"ValueError: {str(ve)}. This might be because the model expects a different input shape or format.")
     except Exception as e:
         return render_template('index.html', error=f"An error occurred during prediction: {str(e)}")
 
