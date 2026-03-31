@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Marks Predictor</title>
+    <!-- Link to the external CSS for styling -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Application Header -->
+        <header class="header">
+            <h1>Student Marks Predictor</h1>
+            <p>Enter your daily study hours to predict your final examination marks.</p>
+        </header>
+
+        <!-- Main Form Area -->
+        <main class="main-content">
+            <form action="{{ url_for('predict') }}" method="POST" class="predict-form">
+                <div class="form-group">
+                    <label for="study_hours">Study Hours:</label>
+                    <input type="number" 
+                           id="study_hours" 
+                           name="study_hours" 
+                           step="0.1" 
+                           min="0" 
+                           max="24" 
+                           placeholder="e.g. 5.5" 
+                           required
+                           value="{{ study_hours if study_hours else '' }}">
+                </div>
+                <button type="submit" class="submit-btn">Predict Marks</button>
+            </form>
+
+            <!-- Error Handling Display -->
+            {% if error %}
+            <div class="message error-message">
+                <p>{{ error }}</p>
+            </div>
+            {% endif %}
+
+            <!-- Prediction Result Display -->
+            {% if prediction_text %}
+            <div class="message success-message">
+                <h2>Result</h2>
+                <p class="prediction">{{ prediction_text }}</p>
+            </div>
+            {% endif %}
+        </main>
+        
+        <!-- Application Footer -->
+        <footer class="footer">
+            <p>B.Tech ML Lab Practical</p>
+        </footer>
+    </div>
+</body>
+</html>
